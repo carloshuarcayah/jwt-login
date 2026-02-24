@@ -1,6 +1,8 @@
 package pe.com.birdcare.auth.security;
 
+
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -13,8 +15,8 @@ import pe.com.birdcare.auth.repository.UserRepository;
 public class UserDetailsServiceImpl implements UserDetailsService {
     private final UserRepository userRepository;
 
-    @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    @Override @NonNull
+    public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
 
         User existingUser = userRepository.findByUsername(username)
                 .orElseThrow(()->new UsernameNotFoundException("User not found: " + username));
